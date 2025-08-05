@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Theme } from './settings/types';
-import RepresentativeStepForm from './components/generated/RepresentativeStepForm';
+import CorporateInfoStepForm from './components/generated/CorporateInfoStepForm';
 
 let theme: Theme = 'light';
 
@@ -16,7 +16,7 @@ function App() {
   setTheme(theme);
 
   // THIS IS WHERE THE TOP LEVEL GENRATED COMPONENT WILL BE RETURNED!
-  return <RepresentativeStepForm />;
+  return <CorporateInfoStepForm />;
 }
 
 export default App;
