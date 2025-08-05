@@ -18,6 +18,7 @@ interface FacilityInfoStepFormProps {
   onPreviousStep?: () => void;
   onNextStep?: () => void;
   onTemporarySave?: () => void;
+  onOperationTypeChange?: (operationType: string) => void;
 }
 
 // Mock data for cities and districts
@@ -46,7 +47,8 @@ const operationTypesByDistrict: Record<string, string[]> = {
 const FacilityInfoStepForm: React.FC<FacilityInfoStepFormProps> = ({
   onPreviousStep,
   onNextStep,
-  onTemporarySave
+  onTemporarySave,
+  onOperationTypeChange
 }) => {
   const [formData, setFormData] = useState<FormData>({
     city: '',
@@ -90,6 +92,11 @@ const FacilityInfoStepForm: React.FC<FacilityInfoStepFormProps> = ({
       // Reset operation type when district changes
       if (name === 'district') {
         newData.operationType = '';
+      }
+
+      // Notify parent component when operation type changes
+      if (name === 'operationType' && value) {
+        onOperationTypeChange?.(value);
       }
       return newData;
     });
