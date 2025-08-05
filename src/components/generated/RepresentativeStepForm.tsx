@@ -10,7 +10,16 @@ interface ValidationErrors {
   representativeBirthDate?: string;
   representativeContact?: string;
 }
-const RepresentativeStepForm: React.FC = () => {
+interface RepresentativeStepFormProps {
+  onPreviousStep?: () => void;
+  onNextStep?: () => void;
+  onTemporarySave?: () => void;
+}
+const RepresentativeStepForm: React.FC<RepresentativeStepFormProps> = ({
+  onPreviousStep,
+  onNextStep,
+  onTemporarySave
+}) => {
   const [formData, setFormData] = useState<FormData>({
     representativeName: '',
     representativeBirthDate: '',
@@ -89,15 +98,15 @@ const RepresentativeStepForm: React.FC = () => {
     return isValid;
   };
   const handlePreviousStep = () => {
-    console.log('이전 단계로 이동');
+    onPreviousStep?.();
   };
   const handleTemporarySave = () => {
     localStorage.setItem('representativeFormData', JSON.stringify(formData));
-    console.log('임시 저장 완료');
+    onTemporarySave?.();
   };
   const handleNextStep = () => {
     if (validateForm()) {
-      console.log('다음 단계로 이동', formData);
+      onNextStep?.();
     }
   };
   return <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex flex-col" data-magicpath-id="0" data-magicpath-path="RepresentativeStepForm.tsx">
